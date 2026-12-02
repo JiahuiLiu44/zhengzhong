@@ -9,7 +9,8 @@
   const COOKIE_SECONDS = 180 * 24 * 60 * 60;
   const PATHS = new Set(['/', '/en/', '/price/', '/en/price/', '/privacy/', '/en/privacy/',
     '/services/fulfillment/', '/services/inventory-transfer/', '/services/shipping-label-replacement/',
-    '/en/services/fulfillment/', '/en/services/inventory-transfer/', '/en/services/shipping-label-replacement/']);
+    '/en/services/fulfillment/', '/en/services/inventory-transfer/', '/en/services/shipping-label-replacement/',
+    '/guides/inventory-transfer-checklist/']);
   function pageData(href, referrer, title) {
     try {
       const url = new URL(href);
