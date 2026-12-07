@@ -88,4 +88,25 @@
     <loc>https://zhengzhong.tech/guides/fulfillment-quote-worksheet/</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
+  <url>
+    <loc>https://zhengzhong.tech/about/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://zhengzhong.tech/about/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhengzhong.tech/en/about/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://zhengzhong.tech/en/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zhengzhong.tech/about/" />
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://zhengzhong.tech/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://zhengzhong.tech/about/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhengzhong.tech/en/about/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://zhengzhong.tech/en/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zhengzhong.tech/about/" />
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://zhengzhong.tech/price/list/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://zhengzhong.tech/price/list/" />
+    <lastmod>2026-12-07</lastmod>
+  </url>
 </urlset>
