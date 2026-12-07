@@ -11,6 +11,7 @@
 - [美国海外仓一件代发](https://zhengzhong.tech/services/fulfillment/)：服务范围、询价资料清单和普货仓内处理费表（美元/单）
 - [美国海外仓移仓换标](https://zhengzhong.tech/services/inventory-transfer/)：移仓清点、商品与外箱换标、计费规则
 - [美国直邮换单与 Y2 报价](https://zhengzhong.tech/services/shipping-label-replacement/)：换单流程与档位价格
+- [完整价目表（文字版）](https://zhengzhong.tech/price/list/)：一件代发、Y2、移仓、感谢信、仓储与增值服务单价
 - [自助报价](https://zhengzhong.tech/price/)：按业务类型、重量和单量估算费用（参考估算，需人工确认）
 
 ## 指南
@@ -24,6 +25,11 @@
 - [U.S. order fulfillment](https://zhengzhong.tech/en/services/fulfillment/)
 - [Inventory transfer and relabeling](https://zhengzhong.tech/en/services/inventory-transfer/)
 - [Y2 shipping label replacement](https://zhengzhong.tech/en/services/shipping-label-replacement/)
+
+## 公司
+
+- [关于郑中海外仓](https://zhengzhong.tech/about/)：品牌与运营公司、统一社会信用代码、备案号、仓网
+- [About Zhengzhong Fulfillment](https://zhengzhong.tech/en/about/)
 
 ## 联系
 
