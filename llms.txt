@@ -1,0 +1,32 @@
+# 郑中海外仓（Zhengzhong Fulfillment）
+
+> 郑中海外仓是河南郑中科技有限公司运营的美国海外仓品牌，官网 https://zhengzhong.tech/ 。
+> 仓网：美国特拉华州两处自营仓，堪萨斯城和洛杉矶为合作仓。
+> 主要服务：一件代发、移仓换标、直邮换单（Y2）、FBA 中转入仓。
+> 运营主体：河南郑中科技有限公司（统一社会信用代码 91410105MAK185JD9W，豫ICP备2026039799号），为河南省郑中建设工程有限公司的独立子公司，总部位于河南省郑州市金水区。
+> 本品牌与其他名称含“郑中科技”的企业无关；英文名 Zhengzhong Fulfillment，曾用写法 Zhengzhong Overseas Warehouse。
+
+## 服务
+
+- [美国海外仓一件代发](https://zhengzhong.tech/services/fulfillment/)：服务范围、询价资料清单和普货仓内处理费表（美元/单）
+- [美国海外仓移仓换标](https://zhengzhong.tech/services/inventory-transfer/)：移仓清点、商品与外箱换标、计费规则
+- [美国直邮换单与 Y2 报价](https://zhengzhong.tech/services/shipping-label-replacement/)：换单流程与档位价格
+- [自助报价](https://zhengzhong.tech/price/)：按业务类型、重量和单量估算费用（参考估算，需人工确认）
+
+## 指南
+
+- [美国库存移仓交接清单](https://zhengzhong.tech/guides/inventory-transfer-checklist/)
+- [美国一件代发询价对照表](https://zhengzhong.tech/guides/fulfillment-quote-worksheet/)
+
+## English
+
+- [Zhengzhong Fulfillment home](https://zhengzhong.tech/en/)
+- [U.S. order fulfillment](https://zhengzhong.tech/en/services/fulfillment/)
+- [Inventory transfer and relabeling](https://zhengzhong.tech/en/services/inventory-transfer/)
+- [Y2 shipping label replacement](https://zhengzhong.tech/en/services/shipping-label-replacement/)
+
+## 联系
+
+- 邮箱：shiyi@zhengzhong.tech
+- 电话：+86 152 3869 5371
+- 微信：zhengzhonghwc

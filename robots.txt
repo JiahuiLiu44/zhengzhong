@@ -1,4 +1,27 @@
 User-agent: *
 Allow: /
 
+# 搜索与 AI 回答类爬虫（放行）
+User-agent: Baiduspider
+User-agent: Bytespider
+User-agent: Sogou web spider
+User-agent: YisouSpider
+User-agent: 360Spider
+User-agent: bingbot
+User-agent: Googlebot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+
+# 模型训练类爬虫（所有者已于 2026-12-07 确认放行）
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://zhengzhong.tech/sitemap.xml
