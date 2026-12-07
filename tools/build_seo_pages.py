@@ -348,8 +348,45 @@ def wire_links():
         write("llms.txt", t)
 
 
+def build_guides():
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    import guide_choose_warehouse as g
+    url = SITE + g.PATH
+    qa = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g.FAQ]
+    graph = [
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": g.TITLE, "description": g.DESC, "inLanguage": "zh-CN",
+         "isPartOf": {"@id": SITE + "/#website"}, "publisher": ORG_REF, "dateModified": g.UPDATED,
+         "breadcrumb": {"@id": url + "#breadcrumb"}},
+        {"@type": "Article", "@id": url + "#article", "headline": g.H1, "description": g.DESC, "inLanguage": "zh-CN",
+         "mainEntityOfPage": {"@id": url + "#webpage"}, "author": ORG_REF, "publisher": ORG_REF,
+         "datePublished": g.UPDATED, "dateModified": g.UPDATED},
+        {"@type": "FAQPage", "@id": url + "#faq", "url": url, "mainEntity": qa},
+        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "首页", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "一件代发", "item": SITE + "/services/fulfillment/"},
+            {"@type": "ListItem", "position": 3, "name": "美国海外仓怎么选", "item": url}]},
+    ]
+    write(g.PATH.strip("/") + "/index.html", page_from_template(
+        "guides/fulfillment-quote-worksheet/index.html", lang="zh", title=g.TITLE, description=g.DESC, path=g.PATH,
+        alternates=[("zh-CN", g.PATH)], graph=graph, main_html=g.render(),
+        extra_css=".guide-table th,.guide-table td{min-width:90px;overflow-wrap:anywhere}"))
+    s = read("sitemap.xml")
+    if g.PATH not in s:
+        write("sitemap.xml", s.replace("</urlset>", f"  <url>\n    <loc>{url}</loc>\n    <xhtml:link rel=\"alternate\" hreflang=\"zh-CN\" href=\"{url}\" />\n    <lastmod>{g.UPDATED}</lastmod>\n  </url>\n</urlset>"))
+    f = read("services/fulfillment/index.html")
+    if g.PATH not in f:
+        anchor = '<a href="/services/shipping-label-replacement/"><strong>直邮换单</strong><span>查看服务与费用说明 →</span></a>'
+        assert anchor in f
+        write("services/fulfillment/index.html", f.replace(anchor, anchor + f'<a href="{g.PATH}"><strong>美国海外仓怎么选</strong><span>10 项核对清单 →</span></a>', 1))
+    t = read("llms.txt")
+    if g.PATH not in t:
+        write("llms.txt", t.replace("## 指南\n", f"## 指南\n\n- [美国海外仓怎么选：10 项核对清单]({url})：选仓要问的 10 件事及郑中的对应答案"))
+
+
 if __name__ == "__main__":
     build_price_list()
+    build_guides()
     build_about()
     enrich_existing()
     wire_links()
