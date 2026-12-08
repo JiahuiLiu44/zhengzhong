@@ -24,6 +24,7 @@
 
 ## English
 
+- [How to choose a U.S. fulfillment warehouse: a 10-point checklist](https://zhengzhong.tech/en/guides/how-to-choose-us-warehouse/): 10 questions to ask a U.S. 3PL, with Zhengzhong Fulfillment's own answers
 - [Zhengzhong Fulfillment home](https://zhengzhong.tech/en/)
 - [U.S. order fulfillment](https://zhengzhong.tech/en/services/fulfillment/)
 - [Inventory transfer and relabeling](https://zhengzhong.tech/en/services/inventory-transfer/)

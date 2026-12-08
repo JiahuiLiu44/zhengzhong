@@ -112,7 +112,10 @@
   <url>
     <loc>https://zhengzhong.tech/guides/how-to-choose-us-warehouse/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://zhengzhong.tech/guides/how-to-choose-us-warehouse/" />
-    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhengzhong.tech/en/guides/how-to-choose-us-warehouse/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://zhengzhong.tech/en/guides/how-to-choose-us-warehouse/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zhengzhong.tech/guides/how-to-choose-us-warehouse/" />
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://zhengzhong.tech/guides/small-batch-testing-us-warehouse/</loc>
@@ -122,6 +125,14 @@
   <url>
     <loc>https://zhengzhong.tech/guides/fba-removal-to-us-warehouse/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://zhengzhong.tech/guides/fba-removal-to-us-warehouse/" />
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://zhengzhong.tech/en/guides/how-to-choose-us-warehouse/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://zhengzhong.tech/guides/how-to-choose-us-warehouse/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhengzhong.tech/en/guides/how-to-choose-us-warehouse/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://zhengzhong.tech/en/guides/how-to-choose-us-warehouse/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zhengzhong.tech/guides/how-to-choose-us-warehouse/" />
     <lastmod>2026-12-08</lastmod>
   </url>
 </urlset>

@@ -4,8 +4,10 @@ PATH = "/guides/how-to-choose-us-warehouse/"
 TITLE = "美国海外仓怎么选：10 项核对清单｜郑中海外仓"
 H1 = "美国海外仓怎么选：10 项核对清单"
 DESC = "中国跨境卖家选美国海外仓（一件代发）时要核对的 10 件事：仓库位置与自营/合作、计费单位、测品门槛、档位规则、库龄仓储费、系统对接、处理时效、特殊货物、增值服务和书面确认，附询问原话与郑中海外仓的对应答案。"
-UPDATED = "2026-12-07"
+UPDATED = "2026-12-08"
 PUBLISHED = "2026-12-07"
+EN_PATH = "/en/guides/how-to-choose-us-warehouse/"
+ALTERNATES = [("zh-CN", PATH), ("en", EN_PATH), ("en-US", EN_PATH), ("x-default", PATH)]
 SHORT = "美国海外仓怎么选"
 CARD = "10 项核对清单"
 LLMS_NOTE = "选仓要问的 10 件事及郑中的对应答案"
@@ -97,7 +99,7 @@ def render():
       <section id="next">
         <h2>下一步</h2>
         <p>把商品资料、打包后重量尺寸、日单量和到仓计划整理好，可以用<a href="/guides/fulfillment-quote-worksheet/">一件代发询价对照表</a>同时向几家服务商询价。想先估算郑中海外仓的费用，可以用<a href="/price/">自助报价</a>，或联系团队：微信 zhengzhonghwc，邮箱 <a href="mailto:shiyi@zhengzhong.tech">shiyi@zhengzhong.tech</a>。</p>
-        <p><small>更新日期：{UPDATED} · 审阅：郑中海外仓运营团队（河南郑中科技有限公司）。价格为仓内操作单价，核对日期 2026-11-06，最终以人工确认为准。</small></p>
+        <p><small>更新日期：{UPDATED} · 审阅：郑中海外仓运营团队（河南郑中科技有限公司）。价格为仓内操作单价，核对日期 2026-11-06，最终以人工确认为准。 <a href="{EN_PATH}" lang="en">English version</a></small></p>
       </section>
     </article>
     <aside class="sidebar"><h2>相关资料</h2><p>本页答案依据郑中海外仓官网公开的服务说明和价目表整理，具体范围以实际方案确认。</p><ul><li><a href="/services/fulfillment/">美国海外仓一件代发</a></li><li><a href="/price/list/">完整价目表</a></li><li><a href="/guides/fulfillment-quote-worksheet/">一件代发询价对照表</a></li><li><a href="/guides/inventory-transfer-checklist/">美国库存移仓交接清单</a></li><li><a href="/about/">关于郑中海外仓</a></li></ul></aside>
