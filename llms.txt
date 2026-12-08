@@ -24,6 +24,8 @@
 
 ## English
 
+- [Amazon FBA removals to a U.S. warehouse: process and fees](https://zhengzhong.tech/en/guides/fba-removal-to-us-warehouse/): the 7-step FBA removal and relabel process, fee items and a 10-carton example
+- [Testing products with a U.S. fulfillment warehouse: what a few orders a day cost](https://zhengzhong.tech/en/guides/small-batch-testing-us-warehouse/): how 0–49 orders/day are billed, the volumetric weight rule and a worked example
 - [How to choose a U.S. fulfillment warehouse: a 10-point checklist](https://zhengzhong.tech/en/guides/how-to-choose-us-warehouse/): 10 questions to ask a U.S. 3PL, with Zhengzhong Fulfillment's own answers
 - [Zhengzhong Fulfillment home](https://zhengzhong.tech/en/)
 - [U.S. order fulfillment](https://zhengzhong.tech/en/services/fulfillment/)

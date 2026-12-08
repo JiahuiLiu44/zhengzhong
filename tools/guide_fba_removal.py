@@ -12,6 +12,8 @@ LLMS_NOTE = "FBA 移除库存送到海外仓后的 7 步流程、收费项目和
 DESC = "亚马逊 FBA 库存移除（退货）后送到美国海外仓，怎么接收、质检、换标并发回 FBA：7 步流程、FBA 退货费、分拣、换标、拍照、销毁、装箱等收费项目，附 10 箱退货的算例和郑中海外仓价格。"
 UPDATED = "2026-12-08"
 PUBLISHED = "2026-12-08"
+EN_PATH = "/en/guides/fba-removal-to-us-warehouse/"
+ALTERNATES = [("zh-CN", PATH), ("en", EN_PATH), ("en-US", EN_PATH), ("x-default", PATH)]
 
 STEPS = [
     ("卖家建立移除订单", "在亚马逊卖家后台创建移除订单，把收货地址填为与仓库确认过的海外仓地址。"),
@@ -101,7 +103,7 @@ def render():
       <section id="next">
         <h2>下一步</h2>
         <p>想按自己的箱数和件数估算，可以用<a href="/price/">自助报价</a>，或联系团队：微信 zhengzhonghwc，邮箱 <a href="mailto:shiyi@zhengzhong.tech">shiyi@zhengzhong.tech</a>。</p>
-        <p><small>更新日期：{UPDATED} · 审阅：郑中海外仓运营团队（河南郑中科技有限公司）。价格为仓内操作单价，核对日期 2026-11-06，最终以人工确认为准。</small></p>
+        <p><small>更新日期：{UPDATED} · 审阅：郑中海外仓运营团队（河南郑中科技有限公司）。价格为仓内操作单价，核对日期 2026-11-06，最终以人工确认为准。 <a href="{EN_PATH}" lang="en">English version</a></small></p>
       </section>
     </article>
     <aside class="sidebar"><h2>相关资料</h2><p>本页数字来自郑中海外仓官网公开的价目表和服务说明，具体范围以实际方案确认。</p><ul><li><a href="/services/inventory-transfer/">美国库存移仓与换标</a></li><li><a href="/price/list/">完整价目表</a></li><li><a href="/guides/inventory-transfer-checklist/">美国库存移仓交接清单</a></li><li><a href="/guides/how-to-choose-us-warehouse/">美国海外仓怎么选</a></li><li><a href="/about/">关于郑中海外仓</a></li></ul></aside>

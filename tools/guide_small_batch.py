@@ -10,6 +10,8 @@ LLMS_NOTE = "日单量 0–49 单测品档的费用算法、体积重和例子"
 DESC = "新品测试阶段每天只有几单到几十单，用美国海外仓一件代发怎么算钱：测品档订单处理费、续件、体积重、上架、免租期和耗材的计算方法，附每天 20 单的算例和郑中海外仓价格。"
 UPDATED = "2026-12-08"
 PUBLISHED = "2026-12-08"
+EN_PATH = "/en/guides/small-batch-testing-us-warehouse/"
+ALTERNATES = [("zh-CN", PATH), ("en", EN_PATH), ("en-US", EN_PATH), ("x-default", PATH)]
 
 TRIAL = [("0–1 kg", "$0.80"), ("1–2 kg", "$1.00"), ("2–5 kg", "$1.50"), ("5–10 kg", "$2.00"), ("10–15 kg", "$2.50"), ("15–22 kg", "$3.00")]
 
@@ -94,7 +96,7 @@ def render():
       <section id="next">
         <h2>下一步</h2>
         <p>选仓时还要核对哪些事项，可以看<a href="/guides/how-to-choose-us-warehouse/">美国海外仓怎么选：10 项核对清单</a>。想按自己的重量和单量估算，可以用<a href="/price/">自助报价</a>，或联系团队：微信 zhengzhonghwc，邮箱 <a href="mailto:shiyi@zhengzhong.tech">shiyi@zhengzhong.tech</a>。</p>
-        <p><small>更新日期：{UPDATED} · 审阅：郑中海外仓运营团队（河南郑中科技有限公司）。价格为仓内操作单价，核对日期 2026-11-06，最终以人工确认为准。</small></p>
+        <p><small>更新日期：{UPDATED} · 审阅：郑中海外仓运营团队（河南郑中科技有限公司）。价格为仓内操作单价，核对日期 2026-11-06，最终以人工确认为准。 <a href="{EN_PATH}" lang="en">English version</a></small></p>
       </section>
     </article>
     <aside class="sidebar"><h2>相关资料</h2><p>本页数字来自郑中海外仓官网公开的价目表和报价规则，具体范围以实际方案确认。</p><ul><li><a href="/services/fulfillment/">美国海外仓一件代发</a></li><li><a href="/price/list/">完整价目表</a></li><li><a href="/guides/how-to-choose-us-warehouse/">美国海外仓怎么选</a></li><li><a href="/guides/fulfillment-quote-worksheet/">一件代发询价对照表</a></li><li><a href="/about/">关于郑中海外仓</a></li></ul></aside>
