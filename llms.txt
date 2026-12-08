@@ -16,6 +16,7 @@
 
 ## 指南
 
+- [小单量测品用美国海外仓：每天几单怎么算费用](https://zhengzhong.tech/guides/small-batch-testing-us-warehouse/)：日单量 0–49 单测品档的费用算法、体积重和例子
 - [美国海外仓怎么选：10 项核对清单](https://zhengzhong.tech/guides/how-to-choose-us-warehouse/)：选仓要问的 10 件事及郑中的对应答案
 - [美国库存移仓交接清单](https://zhengzhong.tech/guides/inventory-transfer-checklist/)
 - [美国一件代发询价对照表](https://zhengzhong.tech/guides/fulfillment-quote-worksheet/)
