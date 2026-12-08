@@ -348,7 +348,7 @@ def wire_links():
         write("llms.txt", t)
 
 
-GUIDE_MODULES = ["guide_choose_warehouse", "guide_small_batch", "guide_fba_removal", "guide_choose_warehouse_en"]
+GUIDE_MODULES = ["guide_choose_warehouse", "guide_small_batch", "guide_fba_removal", "guide_choose_warehouse_en", "guide_small_batch_en", "guide_fba_removal_en"]
 
 GUIDE_LANG = {
     "zh": dict(in_lang="zh-CN", home=("首页", "/"), parent=("一件代发", "/services/fulfillment/"),
