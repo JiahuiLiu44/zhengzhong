@@ -348,7 +348,18 @@ def wire_links():
         write("llms.txt", t)
 
 
-GUIDE_MODULES = ["guide_choose_warehouse", "guide_small_batch", "guide_fba_removal"]
+GUIDE_MODULES = ["guide_choose_warehouse", "guide_small_batch", "guide_fba_removal", "guide_choose_warehouse_en"]
+
+GUIDE_LANG = {
+    "zh": dict(in_lang="zh-CN", home=("首页", "/"), parent=("一件代发", "/services/fulfillment/"),
+               template="guides/fulfillment-quote-worksheet/index.html",
+               card_end='</div><p style="margin-top:20px"><a href="/#services">查看官网原有全部服务</a></p></section>',
+               llms_head="## 指南\n\n", llms_sep="："),
+    "en": dict(in_lang="en-US", home=("Home", "/en/"), parent=("U.S. order fulfillment", "/en/services/fulfillment/"),
+               template="en/services/fulfillment/index.html",
+               card_end='</div><p style="margin-top:20px"><a href="/en/#services">Explore all existing services</a></p></section>',
+               llms_head="## English\n\n", llms_sep=": "),
+}
 
 
 def build_guides():
@@ -358,39 +369,51 @@ def build_guides():
         build_guide(importlib.import_module(name))
 
 
+def sitemap_entry(url, alternates, lastmod):
+    alt = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{p}" />' for h, p in alternates)
+    return f"  <url>\n    <loc>{url}</loc>{alt}\n    <lastmod>{lastmod}</lastmod>\n  </url>\n"
+
+
 def build_guide(g):
+    L = GUIDE_LANG[getattr(g, "LANG", "zh")]
     url = SITE + g.PATH
-    parent_name, parent_path = getattr(g, "PARENT", ("一件代发", "/services/fulfillment/"))
+    parent_name, parent_path = getattr(g, "PARENT", L["parent"])
+    alternates = getattr(g, "ALTERNATES", [(L["in_lang"], g.PATH)])
     qa = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g.FAQ]
     graph = [
-        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": g.TITLE, "description": g.DESC, "inLanguage": "zh-CN",
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": g.TITLE, "description": g.DESC, "inLanguage": L["in_lang"],
          "isPartOf": {"@id": SITE + "/#website"}, "publisher": ORG_REF, "dateModified": g.UPDATED,
          "breadcrumb": {"@id": url + "#breadcrumb"}},
-        {"@type": "Article", "@id": url + "#article", "headline": g.H1, "description": g.DESC, "inLanguage": "zh-CN",
+        {"@type": "Article", "@id": url + "#article", "headline": g.H1, "description": g.DESC, "inLanguage": L["in_lang"],
          "mainEntityOfPage": {"@id": url + "#webpage"}, "author": ORG_REF, "publisher": ORG_REF,
          "datePublished": g.PUBLISHED, "dateModified": g.UPDATED},
         {"@type": "FAQPage", "@id": url + "#faq", "url": url, "mainEntity": qa},
         {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "首页", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 1, "name": L["home"][0], "item": SITE + L["home"][1]},
             {"@type": "ListItem", "position": 2, "name": parent_name, "item": SITE + parent_path},
             {"@type": "ListItem", "position": 3, "name": g.SHORT, "item": url}]},
     ]
-    write(g.PATH.strip("/") + "/index.html", page_from_template(
-        "guides/fulfillment-quote-worksheet/index.html", lang="zh", title=g.TITLE, description=g.DESC, path=g.PATH,
-        alternates=[("zh-CN", g.PATH)], graph=graph, main_html=g.render(),
-        extra_css=".guide-table th,.guide-table td{min-width:90px;overflow-wrap:anywhere}"))
+    page = page_from_template(
+        L["template"], lang=getattr(g, "LANG", "zh"), title=g.TITLE, description=g.DESC, path=g.PATH,
+        alternates=alternates, graph=graph, main_html=g.render(),
+        extra_css=".guide-table th,.guide-table td{min-width:90px;overflow-wrap:anywhere}")
+    for old, new in getattr(g, "HEADER_REPLACE", []):  # 例如把语言切换链接指向对应语言的同一篇
+        assert old in page
+        page = page.replace(old, new)
+    write(g.PATH.strip("/") + "/index.html", page)
     s = read("sitemap.xml")
-    if g.PATH not in s:
-        write("sitemap.xml", s.replace("</urlset>", f"  <url>\n    <loc>{url}</loc>\n    <xhtml:link rel=\"alternate\" hreflang=\"zh-CN\" href=\"{url}\" />\n    <lastmod>{g.UPDATED}</lastmod>\n  </url>\n</urlset>"))
+    entry = sitemap_entry(url, alternates, g.UPDATED)
+    m = re.search(r"  <url>\n    <loc>" + re.escape(url) + r"</loc>.*?</url>\n", s, re.S)
+    s = s.replace(m.group(0), entry) if m else s.replace("</urlset>", entry + "</urlset>")
+    write("sitemap.xml", s)
     service_file = parent_path.strip("/") + "/index.html"
     f = read(service_file)
     if g.PATH not in f:
-        end = '</div><p style="margin-top:20px"><a href="/#services">查看官网原有全部服务</a></p></section>'
-        assert end in f
-        write(service_file, f.replace(end, f'<a href="{g.PATH}"><strong>{g.SHORT}</strong><span>{g.CARD} →</span></a>' + end, 1))
+        assert L["card_end"] in f
+        write(service_file, f.replace(L["card_end"], f'<a href="{g.PATH}"><strong>{g.SHORT}</strong><span>{g.CARD} →</span></a>' + L["card_end"], 1))
     t = read("llms.txt")
     if g.PATH not in t:
-        write("llms.txt", t.replace("## 指南\n\n", f"## 指南\n\n- [{g.H1}]({url})：{g.LLMS_NOTE}\n", 1))
+        write("llms.txt", t.replace(L["llms_head"], f"{L['llms_head']}- [{g.H1}]({url}){L['llms_sep']}{g.LLMS_NOTE}\n", 1))
 
 
 if __name__ == "__main__":
