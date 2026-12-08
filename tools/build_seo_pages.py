@@ -348,7 +348,7 @@ def wire_links():
         write("llms.txt", t)
 
 
-GUIDE_MODULES = ["guide_choose_warehouse", "guide_small_batch"]
+GUIDE_MODULES = ["guide_choose_warehouse", "guide_small_batch", "guide_fba_removal"]
 
 
 def build_guides():
@@ -360,6 +360,7 @@ def build_guides():
 
 def build_guide(g):
     url = SITE + g.PATH
+    parent_name, parent_path = getattr(g, "PARENT", ("一件代发", "/services/fulfillment/"))
     qa = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g.FAQ]
     graph = [
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": g.TITLE, "description": g.DESC, "inLanguage": "zh-CN",
@@ -371,7 +372,7 @@ def build_guide(g):
         {"@type": "FAQPage", "@id": url + "#faq", "url": url, "mainEntity": qa},
         {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "首页", "item": SITE + "/"},
-            {"@type": "ListItem", "position": 2, "name": "一件代发", "item": SITE + "/services/fulfillment/"},
+            {"@type": "ListItem", "position": 2, "name": parent_name, "item": SITE + parent_path},
             {"@type": "ListItem", "position": 3, "name": g.SHORT, "item": url}]},
     ]
     write(g.PATH.strip("/") + "/index.html", page_from_template(
@@ -381,11 +382,12 @@ def build_guide(g):
     s = read("sitemap.xml")
     if g.PATH not in s:
         write("sitemap.xml", s.replace("</urlset>", f"  <url>\n    <loc>{url}</loc>\n    <xhtml:link rel=\"alternate\" hreflang=\"zh-CN\" href=\"{url}\" />\n    <lastmod>{g.UPDATED}</lastmod>\n  </url>\n</urlset>"))
-    f = read("services/fulfillment/index.html")
+    service_file = parent_path.strip("/") + "/index.html"
+    f = read(service_file)
     if g.PATH not in f:
         end = '</div><p style="margin-top:20px"><a href="/#services">查看官网原有全部服务</a></p></section>'
         assert end in f
-        write("services/fulfillment/index.html", f.replace(end, f'<a href="{g.PATH}"><strong>{g.SHORT}</strong><span>{g.CARD} →</span></a>' + end, 1))
+        write(service_file, f.replace(end, f'<a href="{g.PATH}"><strong>{g.SHORT}</strong><span>{g.CARD} →</span></a>' + end, 1))
     t = read("llms.txt")
     if g.PATH not in t:
         write("llms.txt", t.replace("## 指南\n\n", f"## 指南\n\n- [{g.H1}]({url})：{g.LLMS_NOTE}\n", 1))
